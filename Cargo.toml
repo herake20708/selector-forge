@@ -1,0 +1,13 @@
+[package]
+name = "selector-forge"
+version = "0.1.0"
+edition = "2021"
+authors = ["Emil Nystrom"]
+description = "Offline Ethereum function selector CLI with a std-only Keccak-256"
+license = "MIT"
+
+[dependencies]
+
+[[bin]]
+name = "selector"
+path = "src/main.rs"
