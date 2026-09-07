@@ -1,0 +1,4 @@
+# common ERC-20 calls
+transfer(address,uint256)
+balanceOf(address)
+approve(address,uint256)
