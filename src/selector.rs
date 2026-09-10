@@ -30,6 +30,22 @@ pub fn normalize(raw: &str) -> Result<String, String> {
     if name.is_empty() || !name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '$') {
         return Err(format!("`{name}` is not a valid function name"));
     }
+    let mut depth = 0i32;
+    for ch in trimmed.chars() {
+        match ch {
+            '(' => depth += 1,
+            ')' => {
+                depth -= 1;
+                if depth < 0 {
+                    return Err(format!("`{trimmed}` closes before it opens"));
+                }
+            }
+            _ => {}
+        }
+    }
+    if depth != 0 {
+        return Err(format!("`{trimmed}` has unbalanced parentheses"));
+    }
     Ok(trimmed)
 }
 
@@ -66,5 +82,11 @@ mod tests {
     fn missing_parameter_list_is_rejected() {
         assert!(selector("transfer").is_err());
         assert!(normalize("(uint256)").is_err());
+    }
+
+    #[test]
+    fn unbalanced_parentheses_are_rejected() {
+        assert!(normalize("transfer((address)").is_err());
+        assert!(normalize("transfer(address,uint256").is_err());
     }
 }
